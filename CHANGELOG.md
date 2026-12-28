@@ -2,6 +2,28 @@
 
 本文件记录项目正式版本的上线内容。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.0] - 2026-12-28
+
+### 变更
+
+- **精简依赖**：移除未使用的 Guava、fastjson2、java-jwt 与 Jackson 直接依赖，评审请求消息改用 JDK 原生 `List.of`，清理无用导入
+- **构建插件调整**：使用 maven-resources-plugin 3.3.1、maven-compiler-plugin 3.11.0，升级 maven-jar-plugin 至 3.4.2，移除 surefire 跳过测试配置
+- **工作流触发收敛**：GitHub Actions 仅在 `master` 分支的 push / pull_request 时自动执行代码评审
+
+### 修复
+
+- **可执行 JAR 启动失败**：打包时过滤依赖自带的 `META-INF/*.SF`、`META-INF/*.DSA`、`META-INF/*.RSA`、`META-INF/*.EC` 签名文件，修复 `Invalid signature file digest for Manifest main attributes` 启动异常
+- **远程工作流下载地址**：改为从 `v1.0.0` Release 下载 `ai-code-review-1.0.jar`
+
+### 发布信息
+
+- 发布仓库：`bughome0224/ai-code-review`
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
+- 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
+- 运行环境：JDK 21
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- SHA-256：`dbbdb1395f69e8a8be7426b76f0d11823b7c59ca2d56ca87ecdca41199d64e57`
+
 ## [0.0.1] - 2026-12-28
 
 ### 新增

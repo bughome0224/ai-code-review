@@ -28,7 +28,7 @@ jobs:
         run: mkdir -p ./libs
 
       - name: Download openai-code-review JAR
-        run: wget -O ./libs/ai-code-review-1.0.jar https://github.com/bughome0224/ai-code-review/releases/download/v0.0.1/ai-code-review-1.0.jar
+        run: wget -O ./libs/ai-code-review-1.0.jar https://github.com/bughome0224/ai-code-review/releases/download/v1.0.0/ai-code-review-1.0.jar
 
       - name: Get repository name
         id: repo-name
