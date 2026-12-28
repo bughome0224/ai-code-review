@@ -2,7 +2,7 @@
 
 本文件记录项目正式版本的上线内容。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
-## [1.0.0] - 2026-12-28
+## [0.0.1] - 2026-12-28
 
 ### 新增
 
@@ -13,11 +13,15 @@
 - **可执行 JAR 交付**：单模块 Maven 工程，基于 JDK 21 构建，通过 `maven-shade-plugin` 打包为可直接运行的 `ai-code-review-1.0.jar`
 - **环境变量配置**：通过环境变量注入 DeepSeek API Key、GitHub 日志仓库地址与 Token、微信公众平台参数及提交元信息，无需修改代码即可运行
 
+### 修复
+
+- **可执行 JAR 启动失败**：打包时过滤依赖自带的 `META-INF/*.SF`、`META-INF/*.DSA`、`META-INF/*.RSA`、`META-INF/*.EC` 签名文件，修复 `Invalid signature file digest for Manifest main attributes` 启动异常
+
 ### 发布信息
 
 - 发布仓库：`bughome0224/ai-code-review`
-- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
-- 发布附件：`ai-code-review-1.0.jar`（15,187,573 bytes，可执行 fat jar）
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v0.0.1
+- 发布附件：`ai-code-review-1.0.jar`（15,097,287 bytes，可执行 fat jar）
 - 运行环境：JDK 21
 - 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
-- SHA-256：`97512696012b464dceca6496eac13476a088adcf33289890dc28fc12477e63f4`
+- SHA-256：`52767ee3be2cadeb0d88d63d09fafa250f0897dfd529bf1eef32a9e843b04891`
