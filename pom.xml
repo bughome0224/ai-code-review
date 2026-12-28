@@ -1,0 +1,176 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+
+    <groupId>cn.a02_work.middleware</groupId>
+    <artifactId>ai-code-review</artifactId>
+    <version>1.0</version>
+    <packaging>jar</packaging>
+
+    <!-- 项目名称与描述 -->
+    <name>ai-code-review</name>
+    <description>代码评审</description>
+
+    <!-- 全局属性配置 -->
+    <properties>
+        <java.version>21</java.version>
+        <maven.compiler.source>21</maven.compiler.source>
+        <maven.compiler.target>21</maven.compiler.target>
+        <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+        <guava.version>33.8.0-jre</guava.version>
+        <fastjson2.version>2.0.66</fastjson2.version>
+        <retrofit.version>3.0.0</retrofit.version>
+        <java-jwt.version>4.6.2</java-jwt.version>
+        <slf4j.version>2.0.18</slf4j.version>
+    </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>com.google.guava</groupId>
+            <artifactId>guava</artifactId>
+            <version>${guava.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>com.alibaba.fastjson2</groupId>
+            <artifactId>fastjson2</artifactId>
+            <version>${fastjson2.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.squareup.retrofit2/retrofit -->
+        <dependency>
+            <groupId>com.squareup.retrofit2</groupId>
+            <artifactId>retrofit</artifactId>
+            <version>${retrofit.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>com.squareup.retrofit2</groupId>
+            <artifactId>converter-jackson</artifactId>
+            <version>${retrofit.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-api</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+
+        <dependency>
+            <groupId>org.slf4j</groupId>
+            <artifactId>slf4j-simple</artifactId>
+            <version>${slf4j.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.auth0/java-jwt -->
+        <dependency>
+            <groupId>com.auth0</groupId>
+            <artifactId>java-jwt</artifactId>
+            <version>${java-jwt.version}</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-databind -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-databind</artifactId>
+            <version>2.23.0</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-core -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-core</artifactId>
+            <version>2.23.0</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/com.fasterxml.jackson.core/jackson-annotations -->
+        <dependency>
+            <groupId>com.fasterxml.jackson.core</groupId>
+            <artifactId>jackson-annotations</artifactId>
+            <version>2.23</version>
+        </dependency>
+
+        <!-- Source: https://mvnrepository.com/artifact/org.eclipse.jgit/org.eclipse.jgit -->
+        <dependency>
+            <groupId>org.eclipse.jgit</groupId>
+            <artifactId>org.eclipse.jgit</artifactId>
+            <version>7.8.1.202611041320-r</version>
+        </dependency>
+    </dependencies>
+
+
+    <!-- 构建配置 -->
+    <!-- 构建配置：定义资源处理方式和打包所用的插件 -->
+    <build>
+        <!-- 主资源目录配置：这里的资源会被复制到编译输出目录，并最终打进 jar -->
+        <resources>
+            <resource>
+                <!-- 主资源根目录 -->
+                <directory>src/main/resources</directory>
+                <!-- 开启资源过滤：复制时把文件中的 ${...} 占位符替换为 POM 属性 -->
+                <filtering>true</filtering>
+                <!-- 包含规则：**/** 表示包含该资源目录下的所有文件 -->
+                <includes>
+                    <include>**/**</include>
+                </includes>
+            </resource>
+        </resources>
+        <!-- 测试资源目录配置：只供测试使用，不会打进正式 jar -->
+        <testResources>
+            <testResource>
+                <!-- 测试专用资源目录 -->
+                <directory>src/test/resources</directory>
+                <!-- 开启资源过滤，允许在测试资源中使用占位符 -->
+                <filtering>true</filtering>
+                <!-- 包含规则：包含该目录下的所有文件 -->
+                <includes>
+                    <include>**/**</include>
+                </includes>
+            </testResource>
+        </testResources>
+        <!-- 构建过程中使用的 Maven 插件 -->
+        <plugins>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-surefire-plugin</artifactId>
+                <version>3.5.4</version>
+                <configuration>
+                    <skipTests>true</skipTests>
+                </configuration>
+            </plugin>
+            <!-- jar 插件：负责把编译后的 class 文件和资源打成 jar 包 -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <version>3.2.0</version>
+                <configuration>
+                    <!-- 配置 jar 包内 META-INF/MANIFEST.MF 的内容 -->
+                    <archive>
+                        <manifest>
+                            <!-- 自动写入实现信息（Implementation-Title、Implementation-Version 等），取自 POM 的项目信息 -->
+                            <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
+                            <!-- 指定 java -jar 启动时的主类，必须与源码中的包名和类名一致 -->
+                            <mainClass>cn.a02_work.middleware.sdk.AiCodeReview</mainClass>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+            <!-- shade 插件：把项目依赖合并进 jar，生成可直接运行的 fat jar（uber jar） -->
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-shade-plugin</artifactId>
+                <version>3.6.2</version>
+                <!-- 插件执行配置：把 shade 目标绑定到 Maven 生命周期 -->
+                <executions>
+                    <execution>
+                        <!-- 绑定到 package 阶段：执行 mvn package 时自动打包 -->
+                        <phase>package</phase>
+                        <goals>
+                            <!-- shade 目标：生成合并了依赖的 shaded jar -->
+                            <goal>shade</goal>
+                        </goals>
+                    </execution>
+                </executions>
+            </plugin>
+        </plugins>
+    </build>
+</project>
