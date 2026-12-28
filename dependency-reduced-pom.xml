@@ -41,7 +41,7 @@
           <archive>
             <manifest>
               <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
-              <mainClass>cn.a02_work.middleware.sdk.AiCodeReview</mainClass>
+              <mainClass>cn.a02work.middleware.sdk.AiCodeReview</mainClass>
             </manifest>
           </archive>
         </configuration>

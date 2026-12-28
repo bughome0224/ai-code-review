@@ -16,7 +16,7 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.1
 - 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
 - SHA-256：`4aba2c8d02181efff6027aa9e0bd86a4152e6f6ea9f82f5f4934a57297ed54c5`
 
 ## [1.0.0] - 2026-12-28
@@ -38,7 +38,7 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
 - 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
 - SHA-256：`dbbdb1395f69e8a8be7426b76f0d11823b7c59ca2d56ca87ecdca41199d64e57`
 
 ## [0.0.1] - 2026-12-28
@@ -62,5 +62,5 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v0.0.1
 - 发布附件：`ai-code-review-1.0.jar`（15,097,287 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
 - SHA-256：`52767ee3be2cadeb0d88d63d09fafa250f0897dfd529bf1eef32a9e843b04891`

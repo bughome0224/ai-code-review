@@ -2,7 +2,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>cn.a02_work.middleware</groupId>
+    <groupId>cn.a02work.middleware</groupId>
     <artifactId>ai-code-review</artifactId>
     <version>1.0</version>
     <packaging>jar</packaging>
@@ -111,7 +111,7 @@
                             <!-- 自动写入实现信息（Implementation-Title、Implementation-Version 等），取自 POM 的项目信息 -->
                             <addDefaultImplementationEntries>true</addDefaultImplementationEntries>
                             <!-- 指定 java -jar 启动时的主类，必须与源码中的包名和类名一致 -->
-                            <mainClass>cn.a02_work.middleware.sdk.AiCodeReview</mainClass>
+                            <mainClass>cn.a02work.middleware.sdk.AiCodeReview</mainClass>
                         </manifest>
                     </archive>
                 </configuration>
