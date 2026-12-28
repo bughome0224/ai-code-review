@@ -27,15 +27,16 @@
     </testResources>
     <plugins>
       <plugin>
-        <artifactId>maven-surefire-plugin</artifactId>
-        <version>3.5.4</version>
-        <configuration>
-          <skipTests>true</skipTests>
-        </configuration>
+        <artifactId>maven-resources-plugin</artifactId>
+        <version>3.3.1</version>
+      </plugin>
+      <plugin>
+        <artifactId>maven-compiler-plugin</artifactId>
+        <version>3.11.0</version>
       </plugin>
       <plugin>
         <artifactId>maven-jar-plugin</artifactId>
-        <version>3.2.0</version>
+        <version>3.4.2</version>
         <configuration>
           <archive>
             <manifest>
@@ -73,7 +74,6 @@
     </plugins>
   </build>
   <properties>
-    <java-jwt.version>4.6.2</java-jwt.version>
     <maven.compiler.target>21</maven.compiler.target>
     <slf4j.version>2.0.18</slf4j.version>
     <java.version>21</java.version>
