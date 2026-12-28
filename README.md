@@ -7,7 +7,7 @@
 - **AI 代码评审**：调用 DeepSeek Chat Completions API，对 `git diff` 内容进行评审。
 - **报告归档**：将评审结果写入日志仓库的 `YYYY-MM-DD/<项目>-<分支>-<作者>-<时间戳>.md`，并自动提交、推送。
 - **微信通知**：发送包含项目名称、分支名称、提交者、提交信息和报告链接的模板消息。
-- **CI 集成**：内置 GitHub Actions 工作流，可在 Actions 页面手动触发评审。
+- **CI 集成**：内置 GitHub Actions 工作流，在向 `master` 分支 push 或 pull request 时自动触发评审。
 - **可执行 JAR**：通过 Maven Shade 打包为包含全部依赖的 fat JAR。
 
 ## 工作流程
@@ -96,14 +96,14 @@ java -jar /path/to/ai-code-review/target/ai-code-review-1.0.jar
 
 仓库已提供工作流 [main-remote-jar.yml](.github/workflows/main-remote-jar.yml)：
 
-- 仅支持手动触发：进入仓库的 **Actions** 页面，选择该工作流后点击 **Run workflow**；不再响应 push 或 pull request 事件。
+- 触发方式：向 `master` 分支 push 或发起 pull request 时自动执行。
 - 检出代码时使用 `fetch-depth: 2`，确保能够获取最近一次提交的父提交。
 - 自动生成项目名称、分支名称、提交者和提交信息，并传入运行时环境。
-- 从 [v1.0.0 Release](https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0) 下载固定的可执行 JAR 后执行评审，不会编译当前仓库源码。
+- 从 [Latest Release](https://github.com/bughome0224/ai-code-review/releases/latest) 自动下载最新正式版的可执行 JAR 后执行评审，不会编译当前仓库源码。
 
 使用前，请在 Git 仓库的 **Settings → Secrets and variables → Actions** 中配置以下 Secrets：`LOG_REPO_URL`、`REPO_TOKEN`、`DEEPSEEK_API_KEY`、`WEIXIN_APPID`、`WEIXIN_SECRET`、`WEIXIN_TOUSER`、`WEIXIN_TEMPLATE_ID`。其余 `COMMIT_*` 变量由工作流生成。
 
-要在其他仓库启用自动评审，可以将该工作流复制到目标仓库的 `.github/workflows/`，并在目标仓库中配置同一组 Secrets。升级评审工具版本时，需要同步更新工作流中的 JAR 下载地址和文件名。
+要在其他仓库启用自动评审，可以将该工作流复制到目标仓库的 `.github/workflows/`，并在目标仓库中配置同一组 Secrets。发布新版本时只需创建新的 Release 并上传 `ai-code-review-1.0.jar`，工作流会自动使用最新正式版本，无需修改工作流；如果发布资产的名称发生变化，则需要同步更新下载地址中的文件名。
 
 ## 注意事项
 

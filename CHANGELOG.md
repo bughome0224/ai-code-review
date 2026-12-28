@@ -2,6 +2,23 @@
 
 本文件记录项目正式版本的上线内容。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.1] - 2026-12-28
+
+### 变更
+
+- **文档完善**：README 补充功能介绍、工作流程、环境要求、构建方式、环境变量配置、本地运行示例、GitHub Actions 使用方式及常见问题排查说明
+- **工作流说明修正**：README 中的触发方式说明与实际配置保持一致，工作流在向 `master` 分支 push 或 pull request 时自动触发
+- **远程工作流下载地址**：改为从 GitHub 最新正式 Release（`releases/latest/download/ai-code-review-1.0.jar`）下载可执行 JAR，后续发布新版本无需修改工作流（发布资产文件名需保持不变）
+
+### 发布信息
+
+- 发布仓库：`bughome0224/ai-code-review`
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.1
+- 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
+- 运行环境：JDK 21
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- SHA-256：`4aba2c8d02181efff6027aa9e0bd86a4152e6f6ea9f82f5f4934a57297ed54c5`
+
 ## [1.0.0] - 2026-12-28
 
 ### 变更
