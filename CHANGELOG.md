@@ -2,6 +2,20 @@
 
 本文件记录项目正式版本的上线内容。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [语义化版本](https://semver.org/lang/zh-CN/)。
 
+## [1.0.2] - 2026-12-28
+
+### 变更
+
+- **包名与 groupId 统一**：将源码包路径与 `groupId` 从 `cn.a02_work.middleware` 统一为 `cn.a02work.middleware`，并同步更新全部 import、Maven 主类配置、`MANIFEST.MF` 及文档中的主类记录
+
+### 发布信息
+
+- 发布仓库：`bughome0224/ai-code-review`
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.2
+- 发布附件：`ai-code-review-1.0.jar`（可执行 fat jar）
+- 运行环境：JDK 21
+- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
+
 ## [1.0.1] - 2026-12-28
 
 ### 变更
@@ -16,7 +30,7 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.1
 - 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
 - SHA-256：`4aba2c8d02181efff6027aa9e0bd86a4152e6f6ea9f82f5f4934a57297ed54c5`
 
 ## [1.0.0] - 2026-12-28
@@ -38,7 +52,7 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
 - 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
 - SHA-256：`dbbdb1395f69e8a8be7426b76f0d11823b7c59ca2d56ca87ecdca41199d64e57`
 
 ## [0.0.1] - 2026-12-28
@@ -62,5 +76,5 @@
 - Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v0.0.1
 - 发布附件：`ai-code-review-1.0.jar`（15,097,287 bytes，可执行 fat jar）
 - 运行环境：JDK 21
-- 主类：`cn.a02work.middleware.sdk.AiCodeReview`
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
 - SHA-256：`52767ee3be2cadeb0d88d63d09fafa250f0897dfd529bf1eef32a9e843b04891`
