@@ -1,6 +1,5 @@
 package cn.a02_work.middleware.sdk.infrastructure.weixin.dto;
 
-import com.alibaba.fastjson2.annotation.JSONField;
 import com.fasterxml.jackson.annotation.JsonProperty;
 
 /**

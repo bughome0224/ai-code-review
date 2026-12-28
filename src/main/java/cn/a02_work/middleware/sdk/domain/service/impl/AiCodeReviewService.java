@@ -9,11 +9,11 @@ import cn.a02_work.middleware.sdk.infrastructure.ai.deepseek.dto.ChatCompletionR
 import cn.a02_work.middleware.sdk.infrastructure.git.GitCommand;
 import cn.a02_work.middleware.sdk.infrastructure.weixin.WeiXin;
 import cn.a02_work.middleware.sdk.infrastructure.weixin.dto.TemplateMessageDTO;
-import com.google.common.collect.Lists;
 import org.eclipse.jgit.api.errors.GitAPIException;
 
 import java.io.IOException;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -33,9 +33,10 @@ public class AiCodeReviewService extends AbstractAiCodeReviewService {
     protected String codeReview(String diffCode) throws Exception {
         ChatCompletionRequestDTO chatCompletionRequest = new ChatCompletionRequestDTO(
                 Model.DEEPSEEK_FLASE.getCode(),
-                Lists.newArrayList(
+                List.of(
                         new ChatCompletionRequestDTO.Message("user", "你是一个高级编程架构师，精通各类场景方案、架构设计和编程语言请，请您根据git diff记录，对代码做出评审。代码为:"),
-                        new ChatCompletionRequestDTO.Message("user", diffCode)),
+                        new ChatCompletionRequestDTO.Message("user", diffCode)
+                ),
                 new ChatCompletionRequestDTO.Thinking("enabled"),
                 "high",
                 false);

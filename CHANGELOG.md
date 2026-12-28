@@ -4,6 +4,28 @@
 
 ## [1.0.0] - 2026-12-28
 
+### 变更
+
+- **精简依赖**：移除未使用的 Guava、fastjson2、java-jwt 与 Jackson 直接依赖，评审请求消息改用 JDK 原生 `List.of`，清理无用导入
+- **构建插件调整**：使用 maven-resources-plugin 3.3.1、maven-compiler-plugin 3.11.0，升级 maven-jar-plugin 至 3.4.2，移除 surefire 跳过测试配置
+- **工作流触发收敛**：GitHub Actions 仅在 `master` 分支的 push / pull_request 时自动执行代码评审
+
+### 修复
+
+- **可执行 JAR 启动失败**：打包时过滤依赖自带的 `META-INF/*.SF`、`META-INF/*.DSA`、`META-INF/*.RSA`、`META-INF/*.EC` 签名文件，修复 `Invalid signature file digest for Manifest main attributes` 启动异常
+- **远程工作流下载地址**：改为从 `v1.0.0` Release 下载 `ai-code-review-1.0.jar`
+
+### 发布信息
+
+- 发布仓库：`bughome0224/ai-code-review`
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
+- 发布附件：`ai-code-review-1.0.jar`（9,629,312 bytes，可执行 fat jar）
+- 运行环境：JDK 21
+- 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
+- SHA-256：`dbbdb1395f69e8a8be7426b76f0d11823b7c59ca2d56ca87ecdca41199d64e57`
+
+## [0.0.1] - 2026-12-28
+
 ### 新增
 
 - **DeepSeek 代码评审**：读取最近一次 Git 提交的 diff，调用 DeepSeek Chat Completions 接口生成评审意见（默认 `deepseek-flash`，开启思考模式，`reasoning_effort=high`）
@@ -13,11 +35,15 @@
 - **可执行 JAR 交付**：单模块 Maven 工程，基于 JDK 21 构建，通过 `maven-shade-plugin` 打包为可直接运行的 `ai-code-review-1.0.jar`
 - **环境变量配置**：通过环境变量注入 DeepSeek API Key、GitHub 日志仓库地址与 Token、微信公众平台参数及提交元信息，无需修改代码即可运行
 
+### 修复
+
+- **可执行 JAR 启动失败**：打包时过滤依赖自带的 `META-INF/*.SF`、`META-INF/*.DSA`、`META-INF/*.RSA`、`META-INF/*.EC` 签名文件，修复 `Invalid signature file digest for Manifest main attributes` 启动异常
+
 ### 发布信息
 
 - 发布仓库：`bughome0224/ai-code-review`
-- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v1.0.0
-- 发布附件：`ai-code-review-1.0.jar`（15,187,573 bytes，可执行 fat jar）
+- Release 页面：https://github.com/bughome0224/ai-code-review/releases/tag/v0.0.1
+- 发布附件：`ai-code-review-1.0.jar`（15,097,287 bytes，可执行 fat jar）
 - 运行环境：JDK 21
 - 主类：`cn.a02_work.middleware.sdk.AiCodeReview`
-- SHA-256：`97512696012b464dceca6496eac13476a088adcf33289890dc28fc12477e63f4`
+- SHA-256：`52767ee3be2cadeb0d88d63d09fafa250f0897dfd529bf1eef32a9e843b04891`
